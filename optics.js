@@ -1,4 +1,4 @@
-// All prism coordinates use the base of the chamber as one unit.
+// The five reflection tilings use the base of the chamber as one unit.
 const half = Math.sqrt(3) / 2;
 export const chambers = {
   tri: [[0,0],[1,0],[.5,half]],
@@ -6,6 +6,18 @@ export const chambers = {
   hex: [[0,0],[1,0],[0,1/Math.sqrt(3)]],
   square: [[0,0],[1,0],[1,1],[0,1]],
   rect: [[0,0],[1,0],[1,2/3],[0,2/3]]
+};
+// Larger regular prisms use the diameter of their circumcircle. The eye
+// lies on the central axis, so the projection of that axis is the origin.
+function regular(n,rotation=-Math.PI/2){
+  return Array.from({length:n},(_,i)=>{
+    const angle=rotation+i*2*Math.PI/n;
+    return [.5*Math.cos(angle),.5*Math.sin(angle)];
+  });
+}
+export const tubes={
+  pentagon:regular(5), hexagon:regular(6,0),
+  heptagon:regular(7), octagon:regular(8,Math.PI/8)
 };
 export function centre(vertices) {
   return [0,1].map(d=>vertices.reduce((s,p)=>s+p[d],0)/vertices.length);
@@ -35,8 +47,65 @@ export function cover(shape, width, height) {
   }
   return tiles;
 }
+
+const cross=([x,y],[u,v])=>x*v-y*u;
+const between=([x,y],[u,v],t)=>[x+(u-x)*t,y+(v-y)*t];
+function clipPolygon(poly,side){
+  const result=[];
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i],b=poly[(i+1)%poly.length],s=side(a),t=side(b);
+    if(s>=0)result.push(a);
+    if(s*t<0)result.push(between(a,b,s/(s-t)));
+  }
+  return result;
+}
+function visibleEdge(a,b,planes){
+  let lo=0,hi=1;
+  for(const side of planes){
+    const x=side(a),y=side(b);
+    if(x<0 && y<0)return;
+    if(x<0)lo=Math.max(lo,x/(x-y));
+    if(y<0)hi=Math.min(hi,x/(x-y));
+    if(lo>=hi)return;
+  }
+  const u=between(a,b,lo),v=between(a,b,hi);
+  if(cross(u,v)>1e-10)return [u,v];
+}
+
+// Unfold each ray into a straight line from the centre. A reflected copy
+// is visible only inside the angle subtended by the mirror we crossed.
+// Clipping to that angle distinguishes paths on either side of a corner,
+// even when the unfolded polygons would overlap or share a centre.
+export function project(shape,width,height){
+  const base=tubes[shape],copies=[];
+  const viewport=[p=>width/2+p[0],p=>width/2-p[0],p=>height/2+p[1],p=>height/2-p[1]];
+  const pending=[{v:base,hand:1,sector:[]}];
+  while(pending.length){
+    const {v,hand,sector}=pending.pop();
+    const world=sector.reduce(clipPolygon,v);
+    // The first vertex fixes the rotation. The number of reflections
+    // fixes the handedness. Invert this rigid motion to sample the photo.
+    const [cx,cy]=centre(v),x=v[0][0]-cx,y=v[0][1]-cy;
+    const [u,t]=base[0],a=4*(x*u+hand*y*t),b=4*(y*u-hand*x*t);
+    const c=-hand*b,d=hand*a;
+    const local=([X,Y])=>[a*(X-cx)+b*(Y-cy),c*(X-cx)+d*(Y-cy)];
+    const edges=[],planes=sector.concat(viewport);
+    for(let i=0;i<v.length;i++){
+      let A=v[i],B=v[(i+1)%v.length];
+      if(hand<0)[A,B]=[B,A];
+      if(cross(A,B)<=1e-10)continue; // This face cannot be an exit.
+      const edge=visibleEdge(A,B,planes);
+      if(!edge)continue;
+      const [left,right]=edge;
+      edges.push(edge.map(local));
+      pending.push({v:reflect(v,i),hand:-hand,sector:[p=>cross(left,p),p=>cross(p,right)]});
+    }
+    copies.push({world,local:world.map(local),frame:[a,b,c,d,cx,cy],edges});
+  }
+  return copies;
+}
 export function view(s,w,h,img) {
-  const v=chambers[s.prism], [cx,cy]=centre(v), L=Math.min(w,h)*s.size/100;
+  const v=chambers[s.prism]??tubes[s.prism], [cx,cy]=centre(v), L=Math.min(w,h)*s.size/100;
   const k=.64*Math.min(img.width,img.height)/s.zoom;
   const r=s.angle*Math.PI/180, co=Math.cos(r), si=Math.sin(r);
   const X=s.x*img.width, Y=s.y*img.height;

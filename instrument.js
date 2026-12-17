@@ -1,16 +1,18 @@
-import {plates} from './gallery.js?v=4';
-import {motion} from './optics.js';
-import {createRenderer} from './render.js';
+import {plates} from './gallery.js?v=5';
+import {motion} from './optics.js?v=5';
+import {createRenderer} from './render.js?v=5';
 import {creditPNG} from './png.js?v=3';
 
 const $=id=>document.getElementById(id);
 const art=$('art'), src=$('source'), stage=$('stage'), panel=document.querySelector('aside');
 const option=['prism','size','zoom','angle','speed','path','edges'];
+const prisms=Array.from($('prism').options,option=>option.value);
 const initial={speed:2,path:'drift',edges:false};
 const clamp=x=>Math.min(1,Math.max(0,x));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const compact=matchMedia('(max-width:800px),(max-height:610px)');
 let plate, im, custom, request=0, state, sample, grab, errorTimer, resizeFrame;
+const thumbnail=document.createElement('canvas');
 let playing=false, baseline, elapsed, previous, frame, idle;
 let render=createRenderer(art);
 function status(text,temporary=false) {
@@ -39,7 +41,7 @@ function drawSource(points){
   const W=s*im.width,H=s*im.height, X=(w-W)/2,Y=(h-H)/2;
   sample={X:X/r,Y:Y/r,W:W/r,H:H/r};
   c.resetTransform();c.fillStyle='#fff';c.fillRect(0,0,w,h);
-  c.drawImage(im,X,Y,W,H);
+  c.drawImage(thumbnail,X,Y,W,H);
   c.save();c.beginPath();c.rect(X,Y,W,H);c.clip();
   const p=new Path2D();
   points.forEach(([x,y],i)=>i?p.lineTo(X+x*s,Y+y*s):p.moveTo(X+x*s,Y+y*s));
@@ -55,7 +57,7 @@ function draw(){
   if(!im||!stage.clientWidth||!stage.clientHeight)return;
   const w=stage.clientWidth,h=stage.clientHeight;
   const r=Math.min(2,devicePixelRatio,4096/Math.max(w,h),Math.sqrt((playing?3300000:8500000)/(w*h)));
-  const config=render(state,im,Math.round(w*r),Math.round(h*r),r);
+  const config=render(state,im,Math.round(w*r),Math.round(h*r),r,playing);
   drawSource(config.points);
 }
 function schedule(){
@@ -106,7 +108,7 @@ $('shuffle').onclick=()=>{
   if(!im)return;
   const rand=Math.random;
   Object.assign(state,{x:.16+.68*rand(),y:.16+.68*rand(),angle:Math.floor(360*rand()),
-    prism:['tri','hex','sq','square','rect'][Math.floor(rand()*5)],
+    prism:prisms[Math.floor(rand()*prisms.length)],
     size:25+Math.floor(31*rand()),zoom:Math.round((.72+rand()*1.13)*100)/100});
   startPath();sync();draw();
 };
@@ -129,6 +131,13 @@ $('pick').onclick=()=>switchPanel(false);
 $('adjust').onclick=()=>switchPanel(true);
 function choose(p,image) {
   plate=p;im=image;
+  // Only the outline changes from frame to frame in the source view.
+  const scale=Math.min(1,850/Math.max(im.width,im.height));
+  thumbnail.width=Math.max(1,Math.round(im.width*scale));
+  thumbnail.height=Math.max(1,Math.round(im.height*scale));
+  const g=thumbnail.getContext('2d');
+  g.imageSmoothingQuality='high';
+  g.drawImage(im,0,0,thumbnail.width,thumbnail.height);
   $('imageName').textContent=p.title;
   src.setAttribute('aria-label',p.title+'. '+p.description);
   for(const b of $('gallery').children)b.setAttribute('aria-pressed',b.dataset.id===p.id);
@@ -248,4 +257,7 @@ $('method').ontoggle=()=>{
     $('method').scrollIntoView({block:'start'});
   }
 };
-choosePreset(plates[0]);
+const params=new URLSearchParams(location.search);
+const first=plates.find(p=>p.id===params.get('image'))??plates[0];
+const shape=params.get('prism');
+choosePreset(prisms.includes(shape)?{...first,prism:shape}:first);

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaleidoscope | David Peter Wallis Freeborn</title>
-<meta name="description" content="Move three or four mirrors across a photograph to see how repeated reflections tile the plane. Choose from 15 images or open one of your own.">
+<meta name="description" content="Look down a prism with three to eight mirrors. Move it over one of 20 photographs or open your own image.">
 <link rel="canonical" href="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/">
 <meta property="og:title" content="Kaleidoscope">
-<meta property="og:description" content="Move a triangular or rectangular prism over a photograph and watch the reflections change.">
+<meta property="og:description" content="Move a mirrored prism over a photograph and watch the reflections change.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/">
 <meta property="og:image" content="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/preview.jpg">
 <meta property="og:image:alt" content="A green star surrounded by violet, yellow and blue reflections of vitamin C crystals in polarised light.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kaleidoscope">
-<meta name="twitter:description" content="Explore reflections in three or four mirrors with your own photographs.">
+<meta name="twitter:description" content="Explore reflections in three to eight mirrors with your own photographs.">
 <meta name="twitter:image" content="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/preview.jpg">
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond.woff2" crossorigin>
 <link rel="preload" as="image" href="images/ascorbic.webp">
@@ -41,8 +41,8 @@
 @media(prefers-reduced-motion:reduce) { .tool-page *, .tool-page *::before, .tool-page *::after { scroll-behavior:auto!important; transition:none!important; } }
 /* Tool-specific styles */
 </style>
-<link rel="stylesheet" href="instrument.css">
-<script type="module" src="instrument.js?v=4"></script>
+<link rel="stylesheet" href="instrument.css?v=5">
+<script type="module" src="instrument.js?v=5"></script>
 </head>
 <body class="tool-page">
 <nav class="tool-navigation" aria-label="Interactive tools"><a href="https://www.davidpeterwallisfreeborn.com/fun/">← Back to Interactive Tools</a>
@@ -56,7 +56,7 @@
 </header>
 <div class="work">
 <section id="stage" aria-label="Kaleidoscope">
-<canvas id="art" tabindex="0" aria-label="Reflected image" aria-describedby="help">The mirrors repeat a triangular or rectangular part of a photograph across the screen.</canvas>
+<canvas id="art" tabindex="0" aria-label="Reflected image" aria-describedby="help">The mirrors reflect the part of the photograph inside the white outline.</canvas>
 <div id="immersive"><button id="playFull">Play</button><button id="exit">Exit full screen</button></div>
 <div id="message" role="status">Loading the photograph…</div>
 </section>
@@ -79,7 +79,13 @@
 <section id="settings" aria-label="Mirror settings">
 <label class="prism">Prism<select id="prism">
 <optgroup label="Three mirrors"><option value="tri">60° · 60° · 60°</option><option value="sq">45° · 45° · 90°</option><option value="hex">30° · 60° · 90°</option></optgroup>
-<optgroup label="Four mirrors"><option value="square">Square</option><option value="rect">Rectangle · 3 to 2</option></optgroup></select></label>
+<optgroup label="Four mirrors"><option value="square">Square</option><option value="rect">Rectangle · 3 to 2</option></optgroup>
+<optgroup label="More mirrors">
+<option value="pentagon">Pentagon · 5 mirrors</option>
+<option value="hexagon">Hexagon · 6 mirrors</option>
+<option value="heptagon">Heptagon · 7 mirrors</option>
+<option value="octagon">Octagon · 8 mirrors</option>
+</optgroup></select></label>
 <label>Tile size<input id="size" type="range" min="17" max="75" step="1" value="39"><output for="size" id="extent"></output></label>
 <label>Zoom<input id="zoom" type="range" min=".5" max="4" step=".01" value="1.2"><output for="zoom" id="power"></output></label>
 <label>Rotation<input id="angle" type="range" min="0" max="360" step="1" value="12"><output for="angle" id="degrees"></output></label>
@@ -93,37 +99,47 @@
 <summary>Model and methodology</summary>
 <div class="reading">
 <h3>One photograph, many reflections</h3>
-<p>The white outline on the photograph marks the patch you see when you look straight down the prism. Each side of the outline represents a mirror. Each mirror reflects the whole patch. The other mirrors reflect that image in turn. Tick <i>Mirror edges</i> to see where each copy meets its neighbours.</p>
-<p>Look for a detail on one side of a seam. Its nearest copy faces the other way. After two reflections in intersecting mirrors the detail has its original handedness again. The two reflections together rotate it through twice the angle between the mirrors. At a 60° corner, six triangles meet, but it takes a turn of 120° to bring an asymmetric detail back into alignment.</p>
+<p>The white outline on the photograph marks the patch you see when you look straight down the prism. Each side of the outline represents a mirror. Light from the photograph can reach your eye directly or bounce off several mirrors on the way. Tick <i>Mirror edges</i> to see the outline of the prism and its reflections.</p>
+<p>Choose the 60° triangle. Find a detail beside a mirror edge and look across the line for its reflection. After two reflections in intersecting mirrors the detail has its original handedness again. The two reflections together rotate it through twice the angle between the mirrors. At a 60° corner, six triangles meet, but it takes a turn of 120° to bring an asymmetric detail back into alignment.</p>
+<h3>Five mirrors and beyond</h3>
+<p>Try the Bengal tiger with five mirrors. The face in the middle fits inside a pentagon. Follow a stripe out past a corner and you may see it break. Each corner measures 108°. Three whole pentagons would leave a 36° gap and a fourth would overlap the others.</p>
+<p>Six mirrors give a subtler result. Three regular hexagons fit exactly around a point, but each reflection reverses the image. After three reflections you are back in the first hexagon with the photograph the wrong way round.</p>
+<p>In both cases, the mirrors still fill your view. Two rays passing either side of a corner can reach different parts of the photograph. This accounts for the sharp joins that run out from some corners.</p>
 <h3>The model</h3>
-<p>The three triangular prisms and the two four-sided prisms each tile the plane by reflection. The program reflects the corners of the patch across each edge and draws a copy at every new position. It assumes perfectly aligned mirrors with no loss of light. In a real tube distant copies grow fainter and the eyepiece limits the field of view.</p>
-<p>Tile size sets the width of one tile along its base. At 50%, two bases fit along the shorter side of the display. Zoom changes how much of the photograph fits inside it. When the outline passes an edge of the photograph, the image continues in reflection.</p>
+<p>The three triangles, square and rectangle tile the plane by reflection. For these prisms the program draws complete copies of the patch. For five to eight mirrors it calculates which parts of each reflection you can see from the centre of the eyepiece. At each bounce it reflects the prism across the mirror so that the ray continues in a straight line. This construction is called unfolding.</p>
+<p>The model assumes perfectly aligned mirrors. In a real tube each reflection loses a little light and the eyepiece limits the field of view.</p>
+<p>Tile size sets the base of a triangle or rectangle as a percentage of the shorter side of the display. For five or more mirrors it sets the diameter of the circle through the corners. Zoom changes how much of the photograph fits inside the outline. Beyond the edge of the photograph, the image continues in reflection.</p>
 <h3>Exploring a photograph</h3>
 <p id="help">Drag either image or focus it and use the arrow keys. Hold Shift for larger steps. Play moves the outline along the selected path. Drift combines several slow turns, while a sweep passes back and forth across the image. Rotate in place keeps the centre fixed. Press the space bar with the pattern in focus to pause or resume.</p>
 <p>Shuffle changes the view of the current photograph. Reset restores its starting view. You can also open, paste or drop an image. Your files stay in this browser. Save PNG exports the current pattern at 3,840 pixels on its longer side.</p>
 <h3>Photographs and credits</h3>
-<p>The opening pattern comes from vitamin C crystals photographed through a polarising microscope. In the image of HeLa cells, colour shows the intensity of fluorescence. The photographer of the bismuth crystal increased the colour saturation.</p>
-<p>The links below lead to the photographs on Wikimedia Commons. We resized the photographs, cropped some and converted them to WebP. The mirrors rotate and reflect the selected patch. Each pattern, including the preview, carries the licence of its source photograph.</p>
+<p>The opening pattern comes from vitamin C crystals photographed through a polarising microscope. The photographer of the bismuth crystal increased the colour saturation.</p>
+<p>The links below lead to the photographs on Wikimedia Commons. We resized the photographs, cropped some and converted them to WebP. The mirrors rotate and reflect the selected patch. The licence shown for each photograph also applies to patterns made from it.</p>
 <p>If you share a pattern made with a CC BY or CC BY-SA photograph, include the photographer’s name, the source, the licence and a note of the changes. For CC BY-SA, share the pattern under the same licence. The PNG file includes the credit, but some websites remove it.</p>
 <ul id="credits">
 <li><a href="https://commons.wikimedia.org/wiki/File:Cristales_de_Vitamina_C_%286%29.jpg">Vitamin C crystals</a> · Brandon Antonio Segura Torres and Priscilla Vieto Bonilla · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ulysses_Butterfly_on_flower_2017.jpeg">Ulysses butterfly</a> · Abhi beckert · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Blue-ringed_octopus.jpg">Blue-ringed octopus</a> · Shaymary · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Weltliche_Schatzkammer_Wien_%28131%29.JPG">Bocskai’s crown</a> · MyName (Gryffindor) · Public domain</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Peacock_portrait._%288316435538%29.jpg">Peacock portrait.</a> · Bernard Spragg. NZ · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Colourful_patterns.jpg">Soap bubble</a> · Basavaraj M · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Sainte-Chapelle_haute_vitrail_d%C3%A9tail_8.jpeg">Sainte-Chapelle</a> · Harmonia Amanda · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Large_multi-coloured_lollipops,_2009.jpg">lollipops</a> · Beth · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Bengal_Tiger_Portrait.jpg">Bengal tiger</a> · Shootsalot · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Tulips_at_an_Amsterdam_flower_market_%28Unsplash%29.jpg">Amsterdam tulips</a> · Alice Achterhof · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Confocal_micrograph_of_stained_HeLa.jpg">Fluorescent cells</a> · Dedyseptiadi7 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Clownfish_among_anemone_tentacles.jpg">Clownfish</a> · Dmitry Domrin · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Red_eyed_tree_frog.jpg">Red-eyed tree frog</a> · Eric De Vries (Careyjamesbalboa) · Public domain</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Multicolored_umbrellas_%2820160718_153100_1PS%29_%2828566364880%29.jpg">Multicolored umbrellas (20160718_153100_1PS)</a> · Alexandru Panoiu · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Lanterns_in_the_Grand_Bazaar.jpg">Grand Bazaar</a> · Patrick Breen · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Cethosia_cyane-male_underside.jpg">Leopard lacewing</a> · Peterwchen · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Murrine_millefiori.jpg">Millefiori</a> · Albarubescens · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Citric_acid_crystals_in_polarized_light.jpg">Citric acid crystals</a> · Kirill Mikhaylyuk · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Bangles_in_Jodhpur.jpg">Jodhpur bangles</a> · Pradeep717 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Abstract_lights_on_CD_%2818713345488%29.png">Abstract lights on CD</a> · unbekannt270 · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Colorful_Parrots_Couple.jpg">Colorful Parrots Couple</a> · Riza Nugraha · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Window_with_colored_glass_close_up.jpg">Shiraz glass</a> · Sepiwiki · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:BismuthCrystal.jpg">Bismuth</a> · Lloyd James · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Shinjuku_nights_-_Flickr_-_Franck_Michel.jpg">Shinjuku nights</a> · Franck Michel · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
 </ul>
 <h3>Further reading</h3>
-<p>David Brewster describes his experiments in <a href="https://www.gutenberg.org/files/74417/74417-h/74417-h.htm">The Kaleidoscope</a>. For the geometry, see Roe Goodman’s <a href="https://sites.math.rutgers.edu/~goodman/pub/mirrors.pdf">Alice Through Looking Glass After Looking Glass</a>.</p>
+<p>David Brewster describes his experiments in <a href="https://www.gutenberg.org/files/74417/74417-h/74417-h.htm">The Kaleidoscope</a>. For the geometry, see Roe Goodman’s <a href="https://sites.math.rutgers.edu/~goodman/pub/mirrors.pdf">Alice Through Looking Glass After Looking Glass</a>. Howard Masur and Serge Tabachnikov explain unfolding in <a href="https://www.math.uchicago.edu/~masur/handbook1.pdf#page=3">section 1.3 of <i>Rational Billiards and Flat Structures</i></a>.</p>
 <footer>David Peter Wallis Freeborn · <a href="https://github.com/DavidFreeborn/kaleidoscope">Source code</a></footer>
 </div>
 </details>

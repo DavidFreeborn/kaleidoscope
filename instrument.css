@@ -43,7 +43,7 @@ aside {grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-height:
 h2 {font:400 22px/1.15 var(--tool-serif)}
 #local {padding:3px 6px;white-space:nowrap}
 #gallery {display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.tool-page .thumb {position:relative;min-height:0;height:clamp(36px,5.6vh,69px);border:0;border-radius:0;padding:0;overflow:hidden;background:#e9e9e6}
+.tool-page .thumb {position:relative;min-height:0;height:clamp(27px,calc(7vh - 16px),54px);border:0;border-radius:0;padding:0;overflow:hidden;background:#e9e9e6}
 .thumb img {display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .thumb:hover img {opacity:.8}
 .thumb[aria-pressed=true] {outline:2px solid var(--ink);outline-offset:1px}
@@ -51,8 +51,8 @@ h2 {font:400 22px/1.15 var(--tool-serif)}
 .tool-page .thumb:focus-visible {outline-style:dashed!important;z-index:2}
 .source {position:relative;flex:1;min-height:0}
 #source {cursor:crosshair}
-#settings {display:grid;gap:clamp(4px,1vh,14px)}
-#prism {min-width:68%}
+#settings {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(4px,1vh,14px)}
+#prism {min-width:68%;max-width:calc(100% - 47px)}
 #settings>label:not(.prism) {display:grid;grid-template-columns:64px 1fr 48px;align-items:center;gap:6px}
 .bottom label {display:flex;align-items:center;gap:8px;min-height:36px}
 .switcher {display:none}
@@ -102,8 +102,8 @@ h2 {font:400 22px/1.15 var(--tool-serif)}
  #images {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:32px 1fr;gap:6px 12px}
  .caption {grid-column:1/3}
  .source {grid-row:2;grid-column:1;min-height:112px}
- .tool-page .thumb {height:auto;min-height:33px}
- #gallery {grid-column:2;grid-row:2;grid-template-rows:repeat(3,1fr);min-height:112px}
+ .tool-page .thumb {height:auto;min-height:26px}
+ #gallery {grid-column:2;grid-row:2;grid-template-rows:repeat(4,1fr);min-height:112px}
  .tool-page .thumb img {position:absolute;inset:0}
  header {padding:7px 0}
  .transport {flex-wrap:wrap;padding:7px 0}
@@ -152,10 +152,11 @@ h2 {font:400 22px/1.15 var(--tool-serif)}
  aside {gap:4px}
  #images {display:grid;grid-template-rows:auto 1fr;gap:5px}
  .source {display:none}
- #gallery {grid-template-rows:repeat(3,1fr)}
+ #gallery {grid-template-rows:repeat(4,1fr)}
  .tool-page .thumb {height:auto}
  .thumb img {position:absolute;inset:0}
  #settings {gap:0}
+ #prism {padding-inline:3px}
  #settings input[type=range] {height:26px}
  #path {flex:1;min-width:0}
  .rate input {width:58px}
@@ -187,7 +188,7 @@ h2 {font:400 22px/1.15 var(--tool-serif)}
  aside.mirrors {min-height:206px}
  #settings>label {min-height:28px}
  #settings input[type=range] {height:25px}
- .tool-page .thumb {min-height:28px}
+ .tool-page .thumb {min-height:24px}
  #images {grid-template-rows:30px 1fr}
  .source,#gallery {min-height:93px}
 }
