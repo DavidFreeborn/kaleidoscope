@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaleidoscope | David Peter Wallis Freeborn</title>
+<meta name="description" content="Move three or four mirrors across a photograph to see how repeated reflections tile the plane. Choose from 15 images or open one of your own.">
+<link rel="canonical" href="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/">
+<meta property="og:title" content="Kaleidoscope">
+<meta property="og:description" content="Move a triangular or rectangular prism over a photograph and watch the reflections change.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/">
+<meta property="og:image" content="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/preview.jpg">
+<meta property="og:image:alt" content="A kaleidoscope pattern made from peacock feathers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kaleidoscope">
+<meta name="twitter:description" content="Explore reflections in three or four mirrors with your own photographs.">
+<meta name="twitter:image" content="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/preview.jpg">
+<link rel="preload" as="font" type="font/woff2" href="eb-garamond.woff2" crossorigin>
+<link rel="preload" as="image" href="images/peacock.webp">
+<style id="tool-shell">@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 800;font-display:swap;src:url(eb-garamond.woff2) format("woff2");}
+:root { --tool-serif: "EB Garamond", Georgia, "Times New Roman", serif; --tool-sans: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tool-navigation { box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 20px; flex:0 0 auto; width:100%; margin:0; padding:8px clamp(12px,2vw,24px); min-height:48px; border:0; border-bottom:1px solid #d0d0d0; background:#fff; color:#222; position:relative; z-index:20; }
+.tool-navigation a { font:14px/1.5 var(--tool-sans); color:#222; text-decoration:underline; text-underline-offset:3px; padding:4px 0; }
+.tool-page :is(button, select, input, textarea, label, summary) { font-family:var(--tool-sans)!important; font-size:14px!important; }
+.tool-page :is(button, select, textarea, input:not([type=range]):not([type=checkbox]):not([type=radio])) { border-radius:2px; }
+.tool-page :is(button,select,summary) { min-height:36px; }
+.tool-page h1 { font-family:var(--tool-serif); font-size:32px; line-height:1.2; font-weight:500; letter-spacing:normal; }
+.tool-page :is(h2,h3) { font-family:var(--tool-serif); }
+.tool-page :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:2px solid #222!important; outline-offset:3px; box-shadow:0 0 0 3px #fff!important; }
+.tool-page .tool-methodology { box-sizing:border-box; grid-column:1 / -1; width:100%; max-width:none; margin:24px 0 0; padding:16px 0; border:0; border-top:1px solid #bbb; border-radius:0; background:transparent; color:#222; font:18px/1.55 var(--tool-serif); text-align:left; }
+.tool-page .tool-methodology > summary { cursor:pointer; font:400 21px/1.4 var(--tool-serif)!important; letter-spacing:normal; text-transform:none; }
+.tool-page .tool-methodology h3 { margin:20px 0 6px; font:400 20px/1.4 var(--tool-serif); letter-spacing:normal; text-transform:none; }
+.tool-page .tool-methodology :is(p,li) { max-width:none; font:inherit; }
+.tool-page .tool-methodology p { margin:8px 0; }
+.tool-page .tool-methodology a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.tool-page .tool-methodology .equation { overflow-x:auto; padding:10px 0; font-size:17px; }
+.tool-page .tool-methodology table { width:100%; border-collapse:collapse; font:inherit; }
+.tool-page .tool-methodology :is(th,td) { padding:8px; border-bottom:1px solid #ddd; text-align:left; font-weight:400; vertical-align:top; }
+@media(max-width:600px) { .tool-page :is(button,select,summary) { min-height:44px; } }
+@media(prefers-reduced-motion:reduce) { .tool-page *, .tool-page *::before, .tool-page *::after { scroll-behavior:auto!important; transition:none!important; } }
+/* Tool-specific styles */
+</style>
+<link rel="stylesheet" href="instrument.css">
+<script type="module" src="instrument.js"></script>
+</head>
+<body class="tool-page">
+<nav class="tool-navigation" aria-label="Interactive tools"><a href="https://www.davidpeterwallisfreeborn.com/fun/">← Back to Interactive Tools</a>
+<button id="save">Save PNG</button></nav>
+<main>
+<div class="instrument">
+<header><h1>Kaleidoscope</h1>
+<p id="intro">Drag the pattern or move the outline across the photograph.</p>
+<input type="file" id="file" accept="image/*" hidden>
+<button id="open" aria-label="Open image">Open<span> image</span></button>
+<button id="full">Full screen</button>
+</header>
+<div class="work">
+<section id="stage" aria-label="Kaleidoscope">
+<canvas id="art" tabindex="0" aria-label="Reflected image" aria-describedby="intro help">The mirrors repeat a triangular or rectangular part of a photograph across the screen.</canvas>
+<div id="immersive"><button id="playFull">Play</button><button id="exit">Exit full screen</button></div>
+<div id="message" role="status">Loading the photograph…</div>
+</section>
+<div class="transport">
+<button id="play" class="primary">Play</button>
+<button id="shuffle">Shuffle</button>
+<label for="path">Motion</label>
+<select id="path">
+<option value="drift">Drift</option><option value="orbit">Orbit</option><option value="eight">Figure of eight</option><option value="sweep">Sweep</option><option value="spiral">Spiral</option><option value="turn">Rotate in place</option>
+</select>
+<div class="rate"><label for="speed">Speed</label><input type="range" min=".1" max="5" step=".1" value="2" id="speed"><output for="speed" id="velocity">2×</output></div>
+</div>
+<aside aria-label="Photograph and mirrors">
+<div class="switcher"><button aria-pressed="true" aria-controls="images" id="pick">Images</button><button aria-pressed="false" aria-controls="settings" id="adjust">Mirrors</button><button id="compactReset">Reset</button></div>
+<section id="images" aria-label="Image selection">
+<div class="caption"><h2 id="imageName" aria-live="polite">Peacock feathers</h2><button id="local" hidden>Your image</button></div>
+<div id="gallery" aria-label="Photographs"></div>
+<div class="source"><canvas id="source" tabindex="0" aria-label="Original photograph and mirror outline" aria-describedby="help"></canvas></div>
+</section>
+<section id="settings" aria-label="Mirror settings">
+<label class="prism">Prism<select id="prism">
+<optgroup label="Three mirrors"><option value="tri">60° · 60° · 60°</option><option value="sq">45° · 45° · 90°</option><option value="hex">30° · 60° · 90°</option></optgroup>
+<optgroup label="Four mirrors"><option value="square">Square</option><option value="rect">Rectangle · 3 to 2</option></optgroup></select></label>
+<label>Tile size<input id="size" type="range" min="17" max="75" step="1" value="39"><output for="size" id="extent"></output></label>
+<label>Zoom<input id="zoom" type="range" min=".5" max="4" step=".01" value="1.2"><output for="zoom" id="power"></output></label>
+<label>Rotation<input id="angle" type="range" min="0" max="360" step="1" value="12"><output for="angle" id="degrees"></output></label>
+<div class="bottom"><label><input type="checkbox" id="edges">Mirror edges</label><button id="reset">Reset</button></div>
+</section>
+</aside>
+</div>
+</div>
+<noscript>This visualiser needs JavaScript to draw the reflections.</noscript>
+<details class="tool-methodology" id="method">
+<summary>Model and methodology</summary>
+<div class="reading">
+<h3>One photograph, many reflections</h3>
+<p>The white outline on the photograph marks the patch you see when you look straight down the prism. Each side of the outline represents a mirror. Each mirror reflects the whole patch. The other mirrors reflect that image in turn. Tick <i>Mirror edges</i> to see where each copy meets its neighbours.</p>
+<p>Look for a detail on one side of a seam. Its nearest copy faces the other way. After two reflections in intersecting mirrors the detail has its original handedness again. The two reflections together rotate it through twice the angle between the mirrors. At a 60° corner, six triangles meet, but it takes a turn of 120° to bring an asymmetric detail back into alignment.</p>
+<h3>The model</h3>
+<p>The three triangular prisms and the two four-sided prisms each tile the plane by reflection. The program reflects the corners of the patch across each edge and draws a copy at every new position. It assumes perfectly aligned mirrors with no loss of light. In a real tube distant copies grow fainter and the eyepiece limits the field of view.</p>
+<p>Tile size sets the width of one tile along its base. At 50%, two bases fit along the shorter side of the display. Zoom changes how much of the photograph fits inside it. When the outline passes an edge of the photograph, the image continues in reflection.</p>
+<h3>Exploring a photograph</h3>
+<p id="help">Drag either image or focus it and use the arrow keys. Hold Shift for larger steps. Play moves the outline along the selected path. Drift combines several slow turns, while a sweep passes back and forth across the image. Rotate in place keeps the centre fixed. Press the space bar with the pattern in focus to pause or resume.</p>
+<p>Shuffle changes the view of the current photograph. Reset restores its starting view. You can also open, paste or drop an image. Your files stay in this browser. Save PNG exports the current pattern at 3,840 pixels on its longer side.</p>
+<h3>Photographs and credits</h3>
+<p>The gallery uses photographs, telescope observations and satellite imagery from Wikimedia Commons. The links lead to the originals, which have been resized and converted to WebP. The kaleidoscope crops, turns and reflects them. For images marked CC BY, keep the photographer’s name, source, licence and a note of the changes with any pattern you share. The PNG includes these details in its metadata.</p>
+<ul id="credits">
+<li><a href="https://commons.wikimedia.org/wiki/File:Eyespots_of_peacock_feathers.jpg">Peacock feathers</a> · Wilfredo Rodríguez (Wilfredor) · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_(20210717-FPAC-PJK-2022).jpg">Monarch on a zinnia</a> · Preston Keres, USDA/FPAC · Public domain</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Sainte-Chapelle,_Paris,_upper_chapel_rose.jpg">Sainte-Chapelle</a> · Gerda Arendt · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Close-up_of_Pink_dahlia_flower.jpg">Pink dahlia</a> · AlmightyWorm · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg">Crab Nebula</a> · NASA, ESA, J. Hester and A. Loll (Arizona State University) · Public domain</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Blue_Morpho._(8622043957).jpg">Blue morpho</a> · Bernard Spragg. NZ · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Colorful_Lorikeet_(Unsplash).jpg">Rainbow lorikeet</a> · Daisy Kelly (idilux) · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Fall_foliage_-_Portland_Japanese_Garden_-_Portland,_Oregon_-_DSC08260.jpg">Autumn in Portland</a> · Daderot · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ocean_Jellyfish.jpg">Jellyfish</a> · safaritravelplus · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Sea_anemone_(21178913671).jpg">Sea anemones</a> · Thomson20192 · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Soap_Film_1.jpg">Soap film</a> · Simon Raffy · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Broken_Rainbow_Light_Trails.jpg">Light trails</a> · Luke Hayfield · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ceiling_inside_Agha_Bozorg_Mosque_in_Kashan,_Iran.JPG">Agha Bozorg Mosque</a> · Erik Albers · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg">Lena River delta</a> · USGS EROS Data Center, Landsat · Public domain</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Grand_prismatic_spring.jpg">Grand Prismatic Spring</a> · Jim Peaco, National Park Service · Public domain</li></ul>
+<p>Public domain labels for US federal works refer to the United States. The Crab Nebula is a mosaic of Hubble observations. The Landsat image of the Lena delta uses false colour.</p>
+<h3>Further reading</h3>
+<p>David Brewster describes his experiments in <a href="https://www.gutenberg.org/files/74417/74417-h/74417-h.htm">The Kaleidoscope</a>. For the geometry, see Roe Goodman’s <a href="https://sites.math.rutgers.edu/~goodman/pub/mirrors.pdf">Alice Through Looking Glass After Looking Glass</a>.</p>
+<footer>David Peter Wallis Freeborn · <a href="https://github.com/DavidFreeborn/kaleidoscope">Source code</a></footer>
+</div>
+</details>
+</main>
+</body></html>
