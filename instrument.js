@@ -1,4 +1,4 @@
-import {plates} from './gallery.js?v=3';
+import {plates} from './gallery.js?v=4';
 import {motion} from './optics.js';
 import {createRenderer} from './render.js';
 import {creditPNG} from './png.js?v=3';
