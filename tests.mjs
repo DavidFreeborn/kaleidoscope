@@ -61,3 +61,31 @@ test('All gallery images have credit, source link, thumbnail and PNG metadata', 
     for(let s of [p.source,p.creator,p.terms,p.licence])assert.ok(str.includes(s));
   }
 });
+test('The gallery, opening image and credits match',()=>{
+  const html=readFileSync(rel('index.html'),'utf8');
+  assert.equal(new Set(plates.map(p=>p.source)).size,plates.length);
+  assert.equal(new Set(plates.map(p=>p.id)).size,plates.length);
+  assert.ok(html.includes('href="images/'+plates[0].id+'.webp"'));
+  assert.ok(html.includes('id="imageName" aria-live="polite">'+plates[0].title+'</h2>'));
+  for(const p of plates){
+    assert.ok(p.prism in chambers && p.x>0 && p.x<1 && p.y>0 && p.y<1);
+    const line=html.split('\n').find(l=>l.includes(p.source));
+    assert.ok(line.includes(p.creator)&&line.includes(p.terms)&&line.includes(p.licence));
+    for(const dir of ['thumbs','images']){
+      const bytes=readFileSync(rel(dir+'/'+p.id+'.webp'));
+      assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+    }
+  }
+  for(const m of html.matchAll(/aria-describedby="([^"]+)"/g)){
+    for(const id of m[1].split(' '))assert.ok(html.includes('id="'+id+'"'));
+  }
+});
+test('Only gallery exports include the source licence',async()=>{
+  const blob=new Blob([new Uint8Array(20)]);
+  assert.equal(await creditPNG(blob,{id:'local'}),blob);
+  for(const p of plates){
+    const description=await (await creditPNG(blob,p)).text();
+    assert.ok(description.includes('Photograph and reflected pattern: '+p.terms+' '+p.licence));
+    assert.ok(description.includes(p.original)&&description.includes(p.workTitle||p.original));
+  }
+});

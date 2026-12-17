@@ -16,7 +16,6 @@ output {font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 main {padding:0 var(--pad)}
 .instrument {height:calc(100vh - var(--nav) - var(--foot));height:calc(100dvh - var(--nav) - var(--foot));min-height:476px;display:flex;flex-direction:column}
 header {display:flex;align-items:center;gap:10px;padding:clamp(8px,1.6vh,18px) 0}
-header p {font:19px/1.25 var(--tool-serif);color:#454545;margin-left:12px}
 #open {margin-left:auto}
 .work {display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr) clamp(285px,23vw,375px);grid-template-rows:1fr auto;gap:0 var(--gap)}
 #stage {position:relative;min-height:0;overflow:hidden;background:#101010}
@@ -64,7 +63,6 @@ h2 {font:400 22px/1.15 var(--tool-serif)}
 .reading li {margin-block:.2em}
 .reading footer {margin-top:24px;border-top:1px solid var(--rule);padding-top:14px}
 @media(max-width:1000px){
- header p {display:none}
  .work {grid-template-columns:minmax(0,1fr) 274px}
  .transport>label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  .transport {gap:6px}

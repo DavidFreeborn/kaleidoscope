@@ -11,13 +11,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/">
 <meta property="og:image" content="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/preview.jpg">
-<meta property="og:image:alt" content="A kaleidoscope pattern made from peacock feathers.">
+<meta property="og:image:alt" content="A green star surrounded by violet, yellow and blue reflections of vitamin C crystals in polarised light.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kaleidoscope">
 <meta name="twitter:description" content="Explore reflections in three or four mirrors with your own photographs.">
 <meta name="twitter:image" content="https://www.davidpeterwallisfreeborn.com/fun/kaleidoscope/preview.jpg">
 <link rel="preload" as="font" type="font/woff2" href="eb-garamond.woff2" crossorigin>
-<link rel="preload" as="image" href="images/peacock.webp">
+<link rel="preload" as="image" href="images/ascorbic.webp">
 <style id="tool-shell">@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 800;font-display:swap;src:url(eb-garamond.woff2) format("woff2");}
 :root { --tool-serif: "EB Garamond", Georgia, "Times New Roman", serif; --tool-sans: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .tool-navigation { box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 20px; flex:0 0 auto; width:100%; margin:0; padding:8px clamp(12px,2vw,24px); min-height:48px; border:0; border-bottom:1px solid #d0d0d0; background:#fff; color:#222; position:relative; z-index:20; }
@@ -42,7 +42,7 @@
 /* Tool-specific styles */
 </style>
 <link rel="stylesheet" href="instrument.css">
-<script type="module" src="instrument.js"></script>
+<script type="module" src="instrument.js?v=3"></script>
 </head>
 <body class="tool-page">
 <nav class="tool-navigation" aria-label="Interactive tools"><a href="https://www.davidpeterwallisfreeborn.com/fun/">← Back to Interactive Tools</a>
@@ -50,14 +50,13 @@
 <main>
 <div class="instrument">
 <header><h1>Kaleidoscope</h1>
-<p id="intro">Drag the pattern or move the outline across the photograph.</p>
 <input type="file" id="file" accept="image/*" hidden>
 <button id="open" aria-label="Open image">Open<span> image</span></button>
 <button id="full">Full screen</button>
 </header>
 <div class="work">
 <section id="stage" aria-label="Kaleidoscope">
-<canvas id="art" tabindex="0" aria-label="Reflected image" aria-describedby="intro help">The mirrors repeat a triangular or rectangular part of a photograph across the screen.</canvas>
+<canvas id="art" tabindex="0" aria-label="Reflected image" aria-describedby="help">The mirrors repeat a triangular or rectangular part of a photograph across the screen.</canvas>
 <div id="immersive"><button id="playFull">Play</button><button id="exit">Exit full screen</button></div>
 <div id="message" role="status">Loading the photograph…</div>
 </section>
@@ -73,7 +72,7 @@
 <aside aria-label="Photograph and mirrors">
 <div class="switcher"><button aria-pressed="true" aria-controls="images" id="pick">Images</button><button aria-pressed="false" aria-controls="settings" id="adjust">Mirrors</button><button id="compactReset">Reset</button></div>
 <section id="images" aria-label="Image selection">
-<div class="caption"><h2 id="imageName" aria-live="polite">Peacock feathers</h2><button id="local" hidden>Your image</button></div>
+<div class="caption"><h2 id="imageName" aria-live="polite">Vitamin C crystals</h2><button id="local" hidden>Your image</button></div>
 <div id="gallery" aria-label="Photographs"></div>
 <div class="source"><canvas id="source" tabindex="0" aria-label="Original photograph and mirror outline" aria-describedby="help"></canvas></div>
 </section>
@@ -103,24 +102,26 @@
 <p id="help">Drag either image or focus it and use the arrow keys. Hold Shift for larger steps. Play moves the outline along the selected path. Drift combines several slow turns, while a sweep passes back and forth across the image. Rotate in place keeps the centre fixed. Press the space bar with the pattern in focus to pause or resume.</p>
 <p>Shuffle changes the view of the current photograph. Reset restores its starting view. You can also open, paste or drop an image. Your files stay in this browser. Save PNG exports the current pattern at 3,840 pixels on its longer side.</p>
 <h3>Photographs and credits</h3>
-<p>The gallery uses photographs, telescope observations and satellite imagery from Wikimedia Commons. The links lead to the originals, which have been resized and converted to WebP. The kaleidoscope crops, turns and reflects them. For images marked CC BY, keep the photographer’s name, source, licence and a note of the changes with any pattern you share. The PNG includes these details in its metadata.</p>
+<p>The opening pattern comes from vitamin C crystals photographed through a polarising microscope. In the image of HeLa cells, colour shows the intensity of fluorescence. The photographer of the bismuth crystal increased the colour saturation.</p>
+<p>The links below lead to the photographs on Wikimedia Commons. We resized the photographs, cropped some and converted them to WebP. The mirrors rotate and reflect the selected patch. Each pattern, including the preview, carries the licence of its source photograph.</p>
+<p>If you share a pattern made with a CC BY or CC BY-SA photograph, include the photographer’s name, the source, the licence and a note of the changes. For CC BY-SA, share the pattern under the same licence. The PNG file includes the credit, but some websites remove it.</p>
 <ul id="credits">
-<li><a href="https://commons.wikimedia.org/wiki/File:Eyespots_of_peacock_feathers.jpg">Peacock feathers</a> · Wilfredo Rodríguez (Wilfredor) · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_(20210717-FPAC-PJK-2022).jpg">Monarch on a zinnia</a> · Preston Keres, USDA/FPAC · Public domain</li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Sainte-Chapelle,_Paris,_upper_chapel_rose.jpg">Sainte-Chapelle</a> · Gerda Arendt · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Close-up_of_Pink_dahlia_flower.jpg">Pink dahlia</a> · AlmightyWorm · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg">Crab Nebula</a> · NASA, ESA, J. Hester and A. Loll (Arizona State University) · Public domain</li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Blue_Morpho._(8622043957).jpg">Blue morpho</a> · Bernard Spragg. NZ · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Colorful_Lorikeet_(Unsplash).jpg">Rainbow lorikeet</a> · Daisy Kelly (idilux) · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Fall_foliage_-_Portland_Japanese_Garden_-_Portland,_Oregon_-_DSC08260.jpg">Autumn in Portland</a> · Daderot · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Ocean_Jellyfish.jpg">Jellyfish</a> · safaritravelplus · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Sea_anemone_(21178913671).jpg">Sea anemones</a> · Thomson20192 · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Soap_Film_1.jpg">Soap film</a> · Simon Raffy · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Broken_Rainbow_Light_Trails.jpg">Light trails</a> · Luke Hayfield · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Ceiling_inside_Agha_Bozorg_Mosque_in_Kashan,_Iran.JPG">Agha Bozorg Mosque</a> · Erik Albers · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg">Lena River delta</a> · USGS EROS Data Center, Landsat · Public domain</li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Grand_prismatic_spring.jpg">Grand Prismatic Spring</a> · Jim Peaco, National Park Service · Public domain</li></ul>
-<p>Public domain labels for US federal works refer to the United States. The Crab Nebula is a mosaic of Hubble observations. The Landsat image of the Lena delta uses false colour.</p>
+<li><a href="https://commons.wikimedia.org/wiki/File:Cristales_de_Vitamina_C_%286%29.jpg">Vitamin C crystals</a> · Brandon Antonio Segura Torres and Priscilla Vieto Bonilla · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Colourful_patterns.jpg">Soap bubble</a> · Basavaraj M · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Sainte-Chapelle_haute_vitrail_d%C3%A9tail_8.jpeg">Sainte-Chapelle</a> · Harmonia Amanda · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Large_multi-coloured_lollipops,_2009.jpg">lollipops</a> · Beth · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Tulips_at_an_Amsterdam_flower_market_%28Unsplash%29.jpg">Amsterdam tulips</a> · Alice Achterhof · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Confocal_micrograph_of_stained_HeLa.jpg">Fluorescent cells</a> · Dedyseptiadi7 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Multicolored_umbrellas_%2820160718_153100_1PS%29_%2828566364880%29.jpg">Multicolored umbrellas (20160718_153100_1PS)</a> · Alexandru Panoiu · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Lanterns_in_the_Grand_Bazaar.jpg">Grand Bazaar</a> · Patrick Breen · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Murrine_millefiori.jpg">Millefiori</a> · Albarubescens · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Citric_acid_crystals_in_polarized_light.jpg">Citric acid crystals</a> · Kirill Mikhaylyuk · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Bangles_in_Jodhpur.jpg">Jodhpur bangles</a> · Pradeep717 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Abstract_lights_on_CD_%2818713345488%29.png">Abstract lights on CD</a> · unbekannt270 · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Window_with_colored_glass_close_up.jpg">Shiraz glass</a> · Sepiwiki · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:BismuthCrystal.jpg">Bismuth</a> · Lloyd James · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Shinjuku_nights_-_Flickr_-_Franck_Michel.jpg">Shinjuku nights</a> · Franck Michel · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+</ul>
 <h3>Further reading</h3>
 <p>David Brewster describes his experiments in <a href="https://www.gutenberg.org/files/74417/74417-h/74417-h.htm">The Kaleidoscope</a>. For the geometry, see Roe Goodman’s <a href="https://sites.math.rutgers.edu/~goodman/pub/mirrors.pdf">Alice Through Looking Glass After Looking Glass</a>.</p>
 <footer>David Peter Wallis Freeborn · <a href="https://github.com/DavidFreeborn/kaleidoscope">Source code</a></footer>

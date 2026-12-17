@@ -2,7 +2,9 @@
 
 [Open the kaleidoscope](https://davidfreeborn.github.io/kaleidoscope/) · [Interactive tools and visualisations](https://www.davidpeterwallisfreeborn.com/fun/)
 
-![A ring of peacock feather eyespots around a six-pointed star](preview.jpg)
+![A green star surrounded by violet, gold and blue reflections of vitamin C crystals](preview.jpg)
+
+Photograph by Brandon Antonio Segura Torres and Priscilla Vieto Bonilla. The preview crops, rotates and reflects their [vitamin C crystals](https://commons.wikimedia.org/wiki/File:Cristales_de_Vitamina_C_%286%29.jpg) and shares the [CC BY-SA 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Drag the outline over a photograph to choose the patch inside the mirrors. Try a detail that crosses an edge, then switch on **Mirror edges** to see where it meets its reflection. The arrow keys move the patch when either image has focus. Hold Shift for a larger step.
 
@@ -18,6 +20,6 @@ The renderer maps the same texture onto each reflected polygon. It uses WebGL 2 
 
 ## Images
 
-[Credits and licences](CREDITS.md) lists all the original photographs and telescope and satellite images. The opening image uses Wilfredo Rodríguez’s CC0 photograph of peacock feathers. Each gallery export carries the source, creator, terms and changes in its PNG description. If you publish an adaptation of a CC BY photograph, include its credit with the image, especially where a site strips metadata.
+[Credits and licences](CREDITS.md) lists all 15 photographs. PNG exports include the original title, photographer, source, changes and licence. Keep the credit with the image when sharing a CC BY or CC BY-SA pattern. Share adaptations of CC BY-SA photographs under the same licence.
 
 The bundled typeface is [EB Garamond](EB-GARAMOND-OFL.txt).

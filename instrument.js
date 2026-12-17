@@ -1,7 +1,7 @@
-import {plates} from './gallery.js';
+import {plates} from './gallery.js?v=3';
 import {motion} from './optics.js';
 import {createRenderer} from './render.js';
-import {creditPNG} from './png.js';
+import {creditPNG} from './png.js?v=3';
 
 const $=id=>document.getElementById(id);
 const art=$('art'), src=$('source'), stage=$('stage'), panel=document.querySelector('aside');
