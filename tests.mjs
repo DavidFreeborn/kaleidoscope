@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 import {chambers, tubes, reflect, cover, project, motion, view} from './optics.js';
-import {plates} from './gallery.js';
+import {defaultPrism,plates} from './gallery.js';
 import {creditPNG} from './png.js';
 const area=v=>v.reduce((s,[x,y],i)=>s+x*v[(i+1)%v.length][1]-y*v[(i+1)%v.length][0],0)/2;
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7);
@@ -78,6 +78,10 @@ for(const [name,v] of Object.entries(tubes)){
     }
   });
 }
+test('Every photograph starts with an equilateral triangle',()=>{
+  assert.equal(defaultPrism,'tri');
+  for(const p of plates)assert.equal(p.prism,defaultPrism,p.id);
+});
 test('Tile size leaves the sampled patch fixed',()=>{
   for (const p of plates){
     let im={width:1400,height:850};

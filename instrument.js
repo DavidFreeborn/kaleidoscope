@@ -1,4 +1,4 @@
-import {plates} from './gallery.js?v=5';
+import {defaultPrism,plates} from './gallery.js?v=6';
 import {motion} from './optics.js?v=5';
 import {createRenderer} from './render.js?v=5';
 import {creditPNG} from './png.js?v=3';
@@ -95,10 +95,10 @@ function play(on){
 }
 reduced.addEventListener('change',e=>{if(e.matches)play(false)});
 $('play').onclick=$('playFull').onclick=()=>play(!playing);
-function reset(stop=true){
+function reset(stop=true,prism=defaultPrism){
   if(!plate)return;
   if(stop)play(false);
-  const {x,y,angle,zoom,prism,size}=plate;
+  const {x,y,angle,zoom,size}=plate;
   const run=playing?{path:state.path,speed:state.speed,edges:state.edges}:{};
   state={x,y,angle,zoom,prism,size,...initial,...run};
   startPath();sync();draw();
@@ -143,7 +143,7 @@ function choose(p,image) {
   for(const b of $('gallery').children)b.setAttribute('aria-pressed',b.dataset.id===p.id);
   $('local').hidden=!custom||p===custom;
   if(compact.matches)switchPanel(false);
-  status('');reset(false);
+  status('');reset(false,p.prism);
 }
 async function choosePreset(p){
   const task=++request;
@@ -174,7 +174,7 @@ async function openFile(file){
     ctx.drawImage(photo,0,0,surface.width,surface.height);
     ctx.getImageData(0,0,1,1);
     custom={title:'Your image',description:'Local image, '+surface.width+' by '+surface.height+' pixels.',id:'local',
-      x:.5,y:.5,angle:0,zoom:1,prism:state?.prism||'tri',size:40,image:surface};
+      x:.5,y:.5,angle:0,zoom:1,prism:defaultPrism,size:40,image:surface};
     choose(custom,surface);
   }catch(e){if(task===request)status('Could not open this file. Try a JPEG, PNG or WebP image.',true)}
   finally{URL.revokeObjectURL(url)}
